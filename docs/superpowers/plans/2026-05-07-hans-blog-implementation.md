@@ -769,6 +769,7 @@ const giscus = siteConfig.giscus;
 {configured && (
   <section class="comments" aria-label="评论">
     <script
+      is:inline
       src="https://giscus.app/client.js"
       data-repo={giscus.repo}
       data-repo-id={giscus.repoId}
@@ -847,7 +848,7 @@ Create `src/layouts/PostLayout.astro`:
 
 ```astro
 ---
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import GiscusComments from "../components/GiscusComments.astro";
 import TagList from "../components/TagList.astro";
 import { formatDate } from "../utils/formatDate";
@@ -858,7 +859,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>

@@ -1,0 +1,61 @@
+---
+import { siteConfig } from "../config/site";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.name} 首页`}>{siteConfig.name}</a>
+    <nav class="nav" aria-label="主导航">
+      {siteConfig.nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(251, 250, 247, 0.92);
+  }
+
+  .header-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 14px;
+    font-size: 0.95rem;
+  }
+
+  .nav a {
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 560px) {
+    .header-inner {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 0;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import GiscusComments from "../components/GiscusComments.astro";
+import TagList from "../components/TagList.astro";
+import { formatDate } from "../utils/formatDate";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="section">
+    <div class="narrow">
+      <p class="eyebrow">Article</p>
+      <h1 class="page-title">{post.data.title}</h1>
+      <p class="meta">
+        {formatDate(post.data.pubDate)}
+        {post.data.updatedDate && ` · 更新于 ${formatDate(post.data.updatedDate)}`}
+      </p>
+      <p class="lede">{post.data.description}</p>
+      <TagList tags={post.data.tags} />
+      <div class="prose">
+        <Content />
+      </div>
+      <GiscusComments />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .meta {
+    color: var(--color-muted);
+  }
+
+  .prose {
+    margin-top: 36px;
+  }
+</style>

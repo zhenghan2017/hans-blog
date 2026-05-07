@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../utils/formatDate";
+import { getPostUrl } from "../utils/posts";
+import TagList from "./TagList.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+---
+
+<article class:list={["post-card", { featured }]}>
+  <p class="date">{formatDate(post.data.pubDate)}</p>
+  <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
+  <p>{post.data.description}</p>
+  <TagList tags={post.data.tags} />
+</article>
+
+<style>
+  .post-card {
+    border-top: 1px solid var(--color-border);
+    padding-top: 18px;
+  }
+
+  .post-card.featured {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    padding: 22px;
+  }
+
+  .date {
+    margin: 0 0 8px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    line-height: 1.18;
+  }
+
+  h2 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  p {
+    color: var(--color-muted);
+  }
+</style>
