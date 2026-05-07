@@ -20,7 +20,7 @@
 - Create: `tsconfig.json`，继承 Astro strict TypeScript 配置。
 - Create: `.nvmrc`，固定 Node 主版本。
 - Modify: `.gitignore`，保留当前忽略项并确保 Astro 构建产物被忽略。
-- Create: `src/content/config.ts`，定义 blog collection schema。
+- Create: `src/content.config.ts`，定义 blog collection schema 和本地 Markdown loader。
 - Create: `src/content/blog/example-post.md`，非草稿示例文章。
 - Create: `src/content/blog/draft-post.md`，草稿示例，用于验证过滤。
 - Create: `src/config/site.ts`，集中管理站点信息和 giscus 公开配置。
@@ -194,7 +194,7 @@ Expected: commit succeeds.
 ## Task 2: Add Content Collection and Post Utilities
 
 **Files:**
-- Create: `src/content/config.ts`
+- Create: `src/content.config.ts`
 - Create: `src/content/blog/example-post.md`
 - Create: `src/content/blog/draft-post.md`
 - Create: `src/config/site.ts`
@@ -234,13 +234,15 @@ export function isGiscusConfigured() {
 
 - [ ] **Step 2: Define the blog content collection**
 
-Create `src/content/config.ts`:
+Create `src/content.config.ts`:
 
 ```ts
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const blog = defineCollection({
-  type: "content",
+  loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
