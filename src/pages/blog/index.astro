@@ -1,0 +1,24 @@
+---
+import PostCard from "../../components/PostCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../utils/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="博客" description="Hans Blog 的全部公开文章。">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Archive</p>
+      <h1 class="page-title">博客</h1>
+      <p class="lede">按时间倒序整理的公开文章。</p>
+      {posts.length > 0 ? (
+        <div class="post-list">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      ) : (
+        <p class="lede">还没有公开文章。</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
