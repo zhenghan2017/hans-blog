@@ -1,93 +1,93 @@
-# hans-blog Astro Blog Design
+# hans-blog Astro 博客设计
 
-## Summary
+## 概述
 
-`hans-blog` is a personal blog built with Astro and deployed as a static site on Cloudflare Pages. The first version focuses on a small, complete publishing surface: an editorial homepage, blog list, article pages, about page, RSS feed, and giscus comments.
+`hans-blog` 是一个使用 Astro 构建、通过 Cloudflare Pages 部署的个人博客。第一版聚焦一个小而完整的发布面：Editorial 风格首页、博客列表、文章详情页、关于页、RSS 订阅，以及基于 giscus 的评论功能。
 
-The repository will live at `/Users/hanzheng/project/hans-blog`.
+仓库路径为 `/Users/hanzheng/project/hans-blog`。
 
-## Goals
+## 目标
 
-- Build a maintainable personal blog with Astro.
-- Deploy the site through Cloudflare Pages as a static build.
-- Use Astro Content Collections to validate blog post metadata.
-- Support manual publishing from Obsidian by copying selected Markdown into the blog repository.
-- Support article comments with giscus and GitHub Discussions.
-- Keep the first version small enough to implement and deploy quickly.
-- Leave a clean extension point for a future Codex skill that syncs selected Obsidian notes into Astro content.
+- 使用 Astro 构建一个易维护的个人博客。
+- 通过 Cloudflare Pages 以静态站方式部署。
+- 使用 Astro Content Collections 校验文章元数据。
+- 支持从 Obsidian 手动筛选内容并复制到博客仓库发布。
+- 支持基于 giscus 和 GitHub Discussions 的文章评论。
+- 控制第一版范围，保证可以较快实现、构建和部署。
+- 为后续 Codex skill 自动同步 Obsidian 笔记预留清晰扩展点。
 
-## Non-Goals
+## 非目标
 
-- Do not include Quartz in the first version.
-- Do not build an automatic Obsidian sync flow in the first version.
-- Do not add a CMS or admin editing UI.
-- Do not build custom server-side comments, Cloudflare Functions, D1, or KV storage.
-- Do not add site search, tag detail pages, comments moderation UI, dark mode toggle, or complex animation in the first version.
+- 第一版不包含 Quartz。
+- 第一版不实现自动 Obsidian 同步。
+- 不添加 CMS 或后台编辑界面。
+- 不自建评论后端，不使用 Cloudflare Functions、D1 或 KV 存储评论。
+- 第一版不实现站内搜索、标签详情页、评论管理界面、深色模式开关或复杂动效。
 
-## Architecture
+## 架构
 
-The site is a static Astro application.
+站点是一个静态 Astro 应用。
 
-- Source code: `/Users/hanzheng/project/hans-blog`
-- Build command: `npm run build`
-- Build output: `dist`
-- Deployment target: Cloudflare Pages
-- Runtime backend: none
-- Third-party embed: giscus for comments
-- Default site URL before custom domain setup: `https://hans-blog.pages.dev`
+- 源码目录：`/Users/hanzheng/project/hans-blog`
+- 构建命令：`npm run build`
+- 构建输出目录：`dist`
+- 部署目标：Cloudflare Pages
+- 运行时后端：无
+- 第三方嵌入：giscus 评论
+- 自定义域名配置前的默认站点 URL：`https://hans-blog.pages.dev`
 
-Astro owns the whole public site. Quartz is intentionally excluded from the first version. If a digital garden is needed later, it can be designed as a separate phase.
+Astro 负责整个公开站点。Quartz 明确不进入第一版范围。如果后续需要数字花园，可以作为单独阶段重新设计。
 
-## Public Pages
+## 公开页面
 
-### Home: `/`
+### 首页：`/`
 
-The homepage uses an editorial direction. It should feel like a personal publication rather than a marketing landing page.
+首页采用 Editorial 方向，整体感觉应接近个人刊物，而不是营销落地页。
 
-The page includes:
+首页包含：
 
-- concise site navigation
-- a short writing-positioning introduction
-- latest or featured article emphasis
-- recent articles
-- visible topic/tag cues
+- 简洁站点导航
+- 简短的个人写作定位介绍
+- 最新或精选文章强调区
+- 最近文章列表
+- 可见的主题或标签提示
 
-### Blog List: `/blog/`
+### 博客列表：`/blog/`
 
-The blog list shows all non-draft articles sorted by publication date, newest first.
+博客列表展示所有非草稿文章，按发布时间倒序排列。
 
-Each item shows:
+每篇文章展示：
 
-- title
-- description
-- publication date
-- tags, when present
+- 标题
+- 摘要
+- 发布日期
+- 标签，如存在
 
-### Article Page: `/blog/<slug>/`
+### 文章页：`/blog/<slug>/`
 
-Each article page renders a Markdown or MDX post.
+文章页渲染 Markdown 或 MDX 文章。
 
-The page includes:
+页面包含：
 
-- title
-- publication date
-- optional updated date
-- description
-- tags
-- article body
-- giscus comments section
+- 标题
+- 发布日期
+- 可选更新日期
+- 摘要
+- 标签
+- 正文
+- giscus 评论区
 
-### About: `/about/`
+### 关于页：`/about/`
 
-The about page introduces the author and can include contact links or social links.
+关于页用于介绍作者，并可包含联系方式或社交链接。
 
-### RSS: `/rss.xml`
+### RSS：`/rss.xml`
 
-The RSS feed includes all non-draft posts. It does not include comments.
+RSS feed 包含所有非草稿文章，不包含评论内容。
 
-## Components and Layouts
+## 组件与布局
 
-Expected structure:
+预期结构：
 
 ```text
 src/
@@ -114,132 +114,132 @@ src/
       [slug].astro
 ```
 
-`BaseLayout` owns the document shell, shared SEO metadata, navigation, and footer. `PostLayout` owns article-specific structure and includes comments.
+`BaseLayout` 负责文档外壳、通用 SEO 元信息、导航和页脚。`PostLayout` 负责文章页结构，并包含评论组件。
 
-Components should stay small and focused. Styling should prioritize readable typography, stable spacing, and responsive layout over visual complexity.
+组件应保持小而聚焦。样式优先保证可读排版、稳定间距和响应式布局，不追求复杂视觉效果。
 
-## Content Model
+## 内容模型
 
-Blog posts live in `src/content/blog/` and use Astro Content Collections.
+博客文章位于 `src/content/blog/`，并使用 Astro Content Collections 管理。
 
-Required frontmatter:
+必填 frontmatter：
 
 ```yaml
-title: "Post title"
-description: "One-sentence summary"
+title: "文章标题"
+description: "一句话摘要"
 pubDate: 2026-05-07
 tags: ["Astro", "AI"]
 draft: false
 featured: false
 ```
 
-Optional frontmatter:
+可选 frontmatter：
 
 ```yaml
 updatedDate: 2026-05-07
 ```
 
-Rules:
+规则：
 
-- `draft: true` posts are excluded from production lists and RSS.
-- `featured: true` posts can be prioritized on the homepage.
-- `tags` are displayed in lists and article pages.
-- Tag detail routes are reserved for a later version.
+- `draft: true` 的文章不出现在公开列表和 RSS 中。
+- `featured: true` 的文章可在首页优先展示。
+- `tags` 在列表页和文章页展示。
+- 标签详情路由保留到后续版本。
 
-## Publishing Flow
+## 发布流程
 
-The first version uses a manual publishing flow:
+第一版采用手动发布流程：
 
-1. Write or edit notes in Obsidian.
-2. Choose notes that are ready to publish.
-3. Copy selected Markdown files into `src/content/blog/`.
-4. Add or normalize Astro frontmatter.
-5. Move publishable images into a path supported by the Astro project.
-6. Run the local build to validate content.
-7. Commit and deploy.
+1. 在 Obsidian 中写作或编辑笔记。
+2. 选择已经适合公开发布的笔记。
+3. 将选中的 Markdown 文件复制到 `src/content/blog/`。
+4. 添加或规范化 Astro frontmatter。
+5. 将需要发布的图片移动到 Astro 项目支持的路径。
+6. 运行本地构建来校验内容。
+7. 提交并部署。
 
-This manual flow is intentionally simple. A later Codex skill can automate it.
+这个手动流程刻意保持简单。后续可以由 Codex skill 自动化。
 
-## Future Obsidian Sync Skill
+## 后续 Obsidian 同步 Skill
 
-A later skill, tentatively named `obsidian-to-astro-blog`, can automate the publishing flow.
+后续可以创建一个暂定名为 `obsidian-to-astro-blog` 的 skill，用于自动化发布流程。
 
-Potential responsibilities:
+潜在职责：
 
-- scan an Obsidian source directory
-- select notes marked for publication
-- normalize frontmatter into the Astro schema
-- copy Markdown into `src/content/blog/`
-- copy or rewrite image references
-- avoid publishing drafts or private notes
-- run Astro content validation after sync
+- 扫描 Obsidian 源目录
+- 选择标记为可发布的笔记
+- 将 frontmatter 规范化为 Astro schema
+- 将 Markdown 复制到 `src/content/blog/`
+- 复制图片或重写图片引用
+- 避免发布草稿或私密笔记
+- 同步后运行 Astro 内容校验
 
-This sync logic must remain outside the Astro runtime. The blog should not depend on the skill to build once content is present.
+同步逻辑必须保持在 Astro 运行时之外。只要内容已经存在，博客站点构建不应依赖该 skill。
 
-## Comments
+## 评论
 
-The first version supports comments through giscus.
+第一版通过 giscus 支持评论。
 
-Requirements:
+要求：
 
-- Article pages render a `GiscusComments` component.
-- Comments are backed by GitHub Discussions.
-- The site does not store comments in Astro content or Cloudflare storage.
-- Cloudflare Pages remains a static deployment with no Functions requirement.
-- RSS excludes comments.
+- 文章页渲染 `GiscusComments` 组件。
+- 评论数据存储在 GitHub Discussions。
+- 站点不将评论存入 Astro 内容或 Cloudflare 存储。
+- Cloudflare Pages 仍保持静态部署，不需要 Functions。
+- RSS 不包含评论。
 
-Configuration:
+配置：
 
-- Enable GitHub Discussions on the repository.
-- Configure the repository in giscus.
-- Store public giscus values in a checked-in site configuration module, because giscus repository IDs and category IDs are public embed configuration, not secrets.
-- If giscus configuration is incomplete in local development, do not render the comments embed.
+- 在 GitHub 仓库启用 Discussions。
+- 在 giscus 中配置仓库。
+- 将公开的 giscus 配置值放在已提交的站点配置模块中；giscus 的 repository ID 和 category ID 是公开嵌入配置，不属于密钥。
+- 如果本地开发时 giscus 配置不完整，则不渲染评论嵌入。
 
-## Deployment
+## 部署
 
-Cloudflare Pages settings:
+Cloudflare Pages 设置：
 
-- Framework preset: Astro
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node version: fixed through `.nvmrc` or `package.json` `engines`
+- Framework preset：Astro
+- Build command：`npm run build`
+- Output directory：`dist`
+- Node 版本：通过 `.nvmrc` 或 `package.json` 的 `engines` 固定
 
-The Astro `site` value should use the initial Cloudflare Pages URL until a custom domain is attached.
+Astro 的 `site` 值在绑定自定义域名前使用初始 Cloudflare Pages URL。
 
-Default before custom domain setup:
+默认值：
 
 ```ts
 site: "https://hans-blog.pages.dev"
 ```
 
-## Error Handling
+## 错误处理
 
-The main failure mode is invalid content. The site should fail at build time when post metadata is invalid.
+主要失败模式是内容不合法。文章元数据不合法时，站点应在构建阶段失败。
 
-Expected handling:
+预期处理：
 
-- Content Collections validate required fields and types.
-- Draft posts are filtered from public views and RSS.
-- Empty content states render cleanly.
-- Missing giscus configuration does not break the site.
-- Invalid article slugs or missing posts use Astro's static routing behavior.
+- Content Collections 校验必填字段和类型。
+- 草稿文章从公开视图和 RSS 中过滤。
+- 没有文章时页面显示干净的空状态。
+- 缺少 giscus 配置不应导致站点失败。
+- 无效文章 slug 或缺失文章使用 Astro 静态路由的默认行为。
 
-## Testing and Acceptance Criteria
+## 测试与验收标准
 
-The first version is accepted when:
+第一版满足以下条件即可验收：
 
-- The Astro project builds with `npm run build`.
-- The homepage renders the editorial layout.
-- `/blog/` lists non-draft posts in descending publication date.
-- `/blog/<slug>/` renders an article with metadata, tags, body, and giscus area.
-- `/about/` renders.
-- `/rss.xml` renders and excludes drafts.
-- A sample draft post does not appear publicly.
-- The site works on desktop and mobile viewport checks.
-- Cloudflare Pages can build from the repository using the documented settings.
+- Astro 项目可以通过 `npm run build` 构建。
+- 首页渲染 Editorial 布局。
+- `/blog/` 按发布时间倒序列出非草稿文章。
+- `/blog/<slug>/` 渲染文章元数据、标签、正文和 giscus 区域。
+- `/about/` 可以渲染。
+- `/rss.xml` 可以渲染，并排除草稿。
+- 示例草稿文章不会公开出现。
+- 桌面和移动端视口下站点布局可用。
+- Cloudflare Pages 可以按文档设置从仓库完成构建。
 
-## Implementation Inputs
+## 实施输入
 
-- Use `https://hans-blog.pages.dev` as the initial Astro `site` value until a custom domain is attached.
-- Generate final giscus `repo`, `repoId`, `category`, and `categoryId` after the GitHub repository exists and Discussions are enabled.
-- Start with a restrained editorial visual identity optimized for reading; exact type and color tokens can be selected during implementation without changing the product scope.
+- 自定义域名绑定前，Astro `site` 初始值使用 `https://hans-blog.pages.dev`。
+- GitHub 仓库创建并启用 Discussions 后，再生成最终 giscus 的 `repo`、`repoId`、`category` 和 `categoryId`。
+- 视觉风格先采用克制、适合阅读的 Editorial 方向；具体字体层级和颜色 token 可在实施时选择，不改变产品范围。
