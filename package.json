@@ -7,13 +7,17 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "design:pencil": "node scripts/run-pencil-design.mjs"
   },
   "dependencies": {
     "@astrojs/check": "latest",
     "@astrojs/rss": "latest",
     "astro": "latest",
     "typescript": "latest"
+  },
+  "devDependencies": {
+    "@pencil.dev/cli": "^0.2.5"
   },
   "engines": {
     "node": ">=20"
